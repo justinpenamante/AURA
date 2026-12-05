@@ -1,3 +1,4 @@
+
 import {
   LayoutDashboard,
   Users,
@@ -89,7 +90,6 @@ export default function Sidebar({
   const navigate = useNavigate();
 
   const labelClass = collapsed
-
     ? "block md:hidden"
     : "block md:hidden xl:block";
 
@@ -99,7 +99,6 @@ export default function Sidebar({
 
   return (
     <>
-
       {/* Mobile Overlay */}
       {mobileOpen && (
         <button
@@ -122,7 +121,6 @@ export default function Sidebar({
           ${collapsed ? "md:w-20" : "md:w-20 xl:w-64"}
         `}
       >
-
         {/* Branding */}
         <div
           className={`
@@ -132,7 +130,6 @@ export default function Sidebar({
               : "px-6 py-6 md:px-2 xl:px-6"}
           `}
         >
-
           {/* Full Branding */}
           <div className={labelClass}>
             <h1 className="text-2xl font-bold tracking-wide">
@@ -167,12 +164,10 @@ export default function Sidebar({
           >
             <X size={20} />
           </button>
-
         </div>
 
         {/* Desktop Collapse Button */}
         <div className="hidden border-b border-sidebar-border px-3 py-2 xl:block">
-
           <button
             type="button"
             aria-label={
@@ -204,7 +199,6 @@ export default function Sidebar({
               </>
             )}
           </button>
-
         </div>
 
         {/* Main Navigation */}
@@ -212,7 +206,6 @@ export default function Sidebar({
           aria-label="Workspace navigation"
           className="min-h-0 flex-1 space-y-1 overflow-y-auto px-3 py-5"
         >
-
           <p
             className={`mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 ${labelClass}`}
           >
@@ -241,7 +234,6 @@ export default function Sidebar({
                 `
               }
             >
-
               <item.icon
                 size={20}
                 className="shrink-0"
@@ -250,15 +242,12 @@ export default function Sidebar({
               <span className={labelClass}>
                 {item.name}
               </span>
-
             </NavLink>
           ))}
-
         </nav>
 
         {/* Bottom Navigation */}
         <div className="space-y-1 border-t border-sidebar-border p-3">
-
           {/* Settings */}
           <NavLink
             to="/settings"
@@ -279,7 +268,6 @@ export default function Sidebar({
               `
             }
           >
-
             <Settings
               size={20}
               className="shrink-0"
@@ -288,7 +276,6 @@ export default function Sidebar({
             <span className={labelClass}>
               Settings
             </span>
-
           </NavLink>
 
           {/* Logout */}
@@ -308,7 +295,6 @@ export default function Sidebar({
               ${itemAlignment}
             `}
           >
-
             <LogOut
               size={20}
               className="shrink-0"
@@ -317,13 +303,9 @@ export default function Sidebar({
             <span className={labelClass}>
               Logout
             </span>
-
           </button>
-
         </div>
-
       </aside>
-
     </>
   );
 }
