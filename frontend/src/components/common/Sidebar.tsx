@@ -85,7 +85,11 @@ export default function Sidebar({
   onToggleCollapse,
   onMobileClose,
 }: SidebarProps) {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
   const labelClass = collapsed
+
     ? "block md:hidden"
     : "block md:hidden xl:block";
 
