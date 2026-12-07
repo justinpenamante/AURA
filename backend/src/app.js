@@ -4,10 +4,24 @@ import authRoutes from "./routes/auth.routes.js";
 
 const app = express();
 
-const allowedOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  ...(process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+];
+
+if (
+  process.env.CODESPACE_NAME &&
+  process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN
+) {
+  allowedOrigins.push(
+    `https://${process.env.CODESPACE_NAME}-5173.${process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}`
+  );
+}
 
 app.use(cors({
   origin(origin, callback) {

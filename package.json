@@ -1,0 +1,29 @@
+{
+  "name": "aura",
+  "version": "1.0.0",
+  "description": "This folder combines the existing AURA React frontend with the Express/Prisma backend.",
+  "main": "index.js",
+  
+"scripts": {
+  "dev": "concurrently --kill-others --names BACKEND,FRONTEND \"npm run dev:backend\" \"npm run dev:frontend\"",
+  "dev:backend": "npm --prefix backend run dev",
+  "dev:frontend": "npm --prefix frontend run dev",
+  "start": "npm run dev"
+},
+
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/justinpenamante/AURA.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/justinpenamante/AURA/issues"
+  },
+  "homepage": "https://github.com/justinpenamante/AURA#readme",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

@@ -1,0 +1,21 @@
+
+{
+  "name": "AURA Development",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+
+  "forwardPorts": [5173, 5001],
+
+  "portsAttributes": {
+    "5173": {
+      "label": "AURA Frontend",
+      "onAutoForward": "openBrowser"
+    },
+    "5001": {
+      "label": "AURA Backend",
+      "onAutoForward": "silent"
+    }
+  },
+
+  "postCreateCommand": "npm ci && npm --prefix frontend ci && npm --prefix backend ci && cd backend && npx prisma generate",
+  "postStartCommand": "echo AURA environment ready"
+}
