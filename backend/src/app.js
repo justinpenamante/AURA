@@ -24,10 +24,18 @@ app.get("/", (_req, res) => {
 app.use("/api/auth", authRoutes);
 
 app.use((error, _req, res, _next) => {
+  console.error("========== BACKEND ERROR ==========");
   console.error(error);
+  console.error("Error code:", error.code);
+  console.error("Error message:", error.message);
+  console.error("===================================");
+
   const status = error.status || 500;
+
   res.status(status).json({
-    message: status === 500 ? "An unexpected server error occurred." : error.message,
+    message: status === 500
+      ? "An unexpected server error occurred."
+      : error.message,
   });
 });
 

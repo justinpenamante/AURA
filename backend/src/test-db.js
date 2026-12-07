@@ -10,7 +10,7 @@ try {
   console.log(result);
 } catch (error) {
   console.error("Database connection failed:");
-  console.error(error);
+  console.dir(error, { depth: null });
 } finally {
   await prisma.$disconnect();
 }
